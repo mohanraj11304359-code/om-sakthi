@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OM SAKTHI BIKE  | Host Portal</title>
+    <style>
+        :root {
+            --primary-blue: #0d47a1;
+            --accent-orange: #ff6f00;
+            --bg-gray: #f8f9fa;
+            --text-dark: #212529;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0; background-color: var(--bg-gray); color: var(--text-dark);
+        }
+
+        /* Top Navigation - Omsakthi Style */
+        .navbar {
+            background: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .brand { font-size: 24px; font-weight: 800; color: var(--primary-blue); letter-spacing: 1px; }
+        .brand span { color: var(--accent-orange); }
+
+        .auth-zone input {
+            padding: 8px; border: 1px solid #ddd; border-radius: 4px; outline: none; width: 100px;
+        }
+        .btn-unlock {
+            background: var(--primary-blue); color: white; border: none;
+            padding: 8px 15px; border-radius: 4px; cursor: pointer; font-weight: bold;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(45deg, #0d47a1bb, #000000cc), 
+                        url('https://images.unsplash.com/photo-1558981403-c5f91cbba527?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover; background-position: center;
+            height: 300px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; color: white; text-align: center;
+        }
+
+        /* HOST UPLOAD AREA (Locked) */
+        #host-panel {
+            display: none; /* Only opens with  */
+            max-width: 700px; margin: -50px auto 30px; background: white;
+            padding: 25px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-top: 5px solid var(--accent-orange);
+        }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 14px; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;
+        }
+
+        .btn-post {
+            width: 100%; background: var(--accent-orange); color: white;
+            padding: 12px; border: none; border-radius: 4px; font-size: 16px; font-weight: bold; cursor: pointer;
+        }
+
+        /* FEED GRID */
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; }
+
+        .card {
+            background: white; border-radius: 8px; overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+        .card-body { padding: 20px; }
+        .card-title { font-size: 18px; font-weight: bold; margin-bottom: 10px; color: var(--primary-blue); }
+
+        .rating-box { color: #ffc107; margin-bottom: 15px; }
+        .btn-contact {
+            width: 100%; padding: 10px; background: white; border: 1px solid var(--primary-blue);
+            color: var(--primary-blue); font-weight: bold; cursor: pointer; border-radius: 4px;
+        }
+        .btn-contact:hover { background: var(--primary-blue); color: white; }
+
+        .footer { text-align: center; padding: 40px; color: #888; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="brand" style="width: 2200px;">OM SAKTHI <span>BIKES</span></div>
+        <div id="lock-ui" class="auth-zone">
+            <input type="password" id="host-key" placeholder="Host Key">
+            <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OM SAKTHI BIKES | Image Upload</title>
+    <style>
+        :root { --main: #131921; --accent: #ff9900; --bg: #f4f4f4; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; }
+
+        /* Navbar */
+        .header { background: var(--main); color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
+        .logo span { color: var(--accent); }
+        .key-input { padding: 8px; border-radius: 4px; border: none; width: 60px; outline: none; }
+
+        .container { max-width: 500px; margin: 20px auto; padding: 0 15px; }
+
+        /* POST BOX - Permanent */
+        .post-box { 
+            background: white; padding: 20px; border-radius: 12px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); border-top: 5px solid var(--accent); margin-bottom: 30px;
+        }
+        
+        /* Stylized Image Upload Button */
+        .file-upload-wrapper {
+            border: 2px dashed #ccc; padding: 20px; text-align: center;
+            border-radius: 8px; cursor: pointer; margin-bottom: 15px; background: #fafafa;
+        }
+        .file-upload-wrapper:hover { border-color: var(--accent); }
+        .file-upload-wrapper input[type="file"] { display: none; } /* Hide the ugly default button */
+        
+        .custom-file-btn { color: #555; font-weight: bold; cursor: pointer; }
+
+        input[type="text"] { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; margin-bottom: 15px; }
+        .btn-publish { width: 100%; padding: 15px; background: #28a745; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+
+        /* Feed Card */
+        .card { background: white; border-radius: 12px; margin-bottom: 20px; overflow: hidden; border: 1px solid #ddd; position: relative; }
+        .card img { width: 100%; display: block; max-height: 400px; object-fit: cover; }
+        .card-body { padding: 15px; }
+        .delete-btn { position: absolute; top: 10px; right: 10px; background: red; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; display: none; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">OM SAKTHI <span>BIKES</span></div>
+        <div id="auth-ui">
+            <input type="password" id="pass" class="key-input" placeholder="6677">
+            <button onclick="unlock()" style="background:var(--accent); border:none; color:white; padding:8px; border-radius:4px; cursor:pointer;">Unlock</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="post-box">
+            <h3>Post Image Option</h3>
+            
+            <label for="imgInput" class="file-upload-wrapper">
+                <div class="custom-file-btn">📁 Click to Select Bike Photo</div>
+                <input type="file" id="imgInput" accept="image/*" onchange="previewName()">
+                <div id="file-name" style="font-size:12px; color:var(--accent); margin-top:5px;"></div>
+            </label>
+
+            <input type="text" id="bikeName" placeholder="Enter Bike Name/Model">
+            <button class="btn-publish" onclick="saveToGallery()">PUBLISH TO FEED</button>
+        </div>
+
+        <div id="gallery"></div>
+    </div>
+
+    <script>
+        let posts = JSON.parse(localStorage.getItem('omSakthiData')) || [];
+        let hostActive = false;
+
+        window.onload = loadPosts;
+
+        function unlock() {
+            if(document.getElementById('pass').value === "2121") {
+                hostActive = true;
+                document.getElementById('auth-ui').innerHTML = "ADMIN ACTIVE ✅";
+                loadPosts();
+                alert("Host Unlocked!");
+            } else { alert("Wrong Key!"); }
+        }
+
+        // Show the name of the file selected
+        function previewName() {
+            const file = document.getElementById('imgInput').files[0];
+            if(file) document.getElementById('file-name').innerText = "Selected: " + file.name;
+        }
+
+        function saveToGallery() {
+            if(!hostActive) return alert("Unlock with 6677 first!");
+
+            const fileInput = document.getElementById('imgInput');
+            const nameInput = document.getElementById('bikeName');
+
+            if(fileInput.files.length === 0) return alert("Please select an image!");
+
+            const reader = new FileReader();
+            reader.readAsDataURL(fileInput.files[0]);
+            reader.onload = function(e) {
+                // COMPRESSION to avoid Storage Error
+                const img = new Image();
+                img.src = e.target.result;
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = 600; 
+                    canvas.height = (img.height / img.width) * 600;
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    
+                    const lowResImage = canvas.toDataURL('image/jpeg', 0.6);
+
+                    const newPost = { id: Date.now(), img: lowResImage, title: nameInput.value || "Om Sakthi Service" };
+                    posts.unshift(newPost);
+                    
+                    localStorage.setItem('omSakthiData', JSON.stringify(posts));
+                    loadPosts();
+                    
+                    // Reset
+                    fileInput.value = "";
+                    nameInput.value = "";
+                    document.getElementById('file-name').innerText = "";
+                    alert("Posted Successfully!");
+                }
+            }
+        }
+
+        function loadPosts() {
+            const gal = document.getElementById('gallery');
+            gal.innerHTML = "";
+            posts.forEach(p => {
+                gal.innerHTML += `
+                    <div class="card">
+                        ${hostActive ? `<button class="delete-btn" style="display:block" onclick="del(${p.id})">Delete</button>` : ''}
+                        <img src="${p.img}">
+                        <div class="card-body">
+                            <strong>${p.title}</strong>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function del(id) {
+            if(confirm("Delete forever?")) {
+                posts = posts.filter(item => item.id !== id);
+                localStorage.setItem('omSakthiData', JSON.stringify(posts));
+                loadPosts();
+            }
+        }
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIKES | Search & Post</title>
+    <style>
+        :root { --primary: #131921; --accent: #ff9900; --bg: #f3f3f3; }
+        body { font-family: 'Arial', sans-serif; background: var(--bg); margin: 0; }
+
+        /* Navigation & Search */
+        .navbar { background: var(--primary); padding: 10px 5%; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+        .logo { color: white; font-size: 22px; font-weight: bold; }
+        .logo span { color: var(--accent); }
+
+        .search-bar { flex: 1; margin: 0 20px; display: flex; max-width: 500px; }
+        .search-bar input { width: 100%; padding: 10px; border: none; border-radius: 4px 0 0 4px; outline: none; }
+        .search-bar button { background: var(--accent); border: none; padding: 10px 15px; border-radius: 0 4px 4px 0; cursor: pointer; }
+
+        .host-lock { display: flex; gap: 5px; }
+        .host-lock input { width: 80px; padding: 5px; border-radius: 4px; border: none; }
+
+        /* Admin Post Box */
+        .container { max-width: 900px; margin: 20px auto; padding: 0 15px; }
+        #admin-panel { 
+            display: none; background: white; padding: 20px; border-radius: 8px; 
+            border: 2px solid var(--accent); margin-bottom: 30px; 
+        }
+
+        /* Post Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .post-card { background: white; border-radius: 8px; overflow: hidden; border: 1px solid #ddd; transition: 0.3s; }
+        .post-card img { width: 100%; height: 200px; object-fit: cover; }
+        .post-info { padding: 15px; }
+        .post-title { font-weight: bold; font-size: 18px; margin-bottom: 5px; display: block; }
+        
+        .rating { color: var(--accent); margin: 10px 0; }
+        .btn-msg { width: 100%; padding: 8px; background: none; border: 1px solid var(--primary); cursor: pointer; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Bike<span>official</span></div>
+        
+        <div class="search-bar">
+            <input type="text" id="searchInput" onkeyup="searchPosts()" placeholder="Search products or services...">
+            <button>🔍</button>
+        </div>
+
+        <div class="host-lock" id="lock-ui">
+            <input type="password" id="key" placeholder="Key">
+            <button onclick="unlock()" style="background:var(--accent); border:none; padding:5px 10px; border-radius:4px; cursor:pointer;">Unlock</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="admin-panel">
+            <h3>Publish New Product/Post</h3>
+            <input type="file" id="imgFile" accept="image/*">
+            <input type="text" id="postTitle" placeholder="Product Name (e.g. Yamaha R15)">
+            <input type="text" id="postDesc" placeholder="Description (e.g. Engine work done)">
+            <button onclick="publish()" style="width:100%; padding:10px; background:var(--primary); color:white; border:none; border-radius:4px; cursor:pointer;">PUBLISH</button>
+        </div>
+
+        <h2 id="result-text">@fourguys8702</h2>
+        
+        <div class="grid" id="postGrid">
+    
+            <h6 style="font-size: larger ;background-color: #ffc107;color: #0011ff;">IF YOU WANT TO MEASSAGE HOST DM IN WHATSAPP : 8807484121</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. UNLOCK HOST ID
+        function unlock() {
+            if(document.getElementById('key').value === "web") {
+                document.getElementById('admin-panel').style.display = "block";
+                document.getElementById('lock-ui').innerHTML = "<b style='color:white'>HOST ACTIVE</b>";
+            } else { alert("Wrong Key!"); }
+        }
+
+        // 2. PUBLISH POST
+        function publish() {
+            const file = document.getElementById('imgFile').files[0];
+            const title = document.getElementById('postTitle').value;
+            const desc = document.getElementById('postDesc').value;
+
+            if(!file || !title) return alert("Fill all details!");
+
+            const url = URL.createObjectURL(file);
+            const html = `
+                <div class="post-card">
+                    <img src="${url}">
+                    <div class="post-info">
+                        <span class="post-title">${title}</span>
+                        <p>${desc}</p>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                        <button class="btn-msg">Message Host</button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('postGrid').insertAdjacentHTML('afterbegin', html);
+            alert("Product Published!");
+        }
+
+        // 3. THE SEARCH LOGIC
+        function searchPosts() {
+            let filter = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.getElementsByClassName('post-card');
+            
+            for (let i = 0; i < cards.length; i++) {
+                let text = cards[i].innerText.toLowerCase();
+                // If the search text is found in the card, show it. Otherwise, hide it.
+                if (text.includes(filter)) {
+                    cards[i].style.display = "";
+                } else {
+                    cards[i].style.display = "none">
+                }
+            }
+        }
+    </script>
+</body>
+</html>
